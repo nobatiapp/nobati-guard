@@ -21,17 +21,26 @@
   var profileTitle = document.getElementById("profile-title");
   var profileDetails = document.getElementById("profile-details");
   var profileLoaded = false;
-  var copyRequested = false;
+  var manualNavigation = false;
+  var chromeFallback;
   var profileRequest;
 
   if (username) {
     profileTitle.textContent = "@" + username;
     document.getElementById("indicator").hidden = true;
     profile.hidden = false;
-    profileLink.textContent = "مشاهدهٔ پروفایل";
   }
 
   browserHint.hidden = !/Instagram|FBAN|FBAV|FB_IAB|Telegram|Twitter/i.test(navigator.userAgent);
+  var chromeTarget = getChromeTarget();
+  if (chromeTarget) {
+    profileLink.textContent = "باز کردن در کروم";
+    profileLink.onclick = openChrome;
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) window.clearTimeout(chromeFallback);
+    });
+  }
+
   retry.onclick = checkConnection;
   copyLink.onclick = copyDestination;
 
@@ -55,7 +64,7 @@
   }
 
   function checkConnection() {
-    copyRequested = false;
+    manualNavigation = false;
     document.body.setAttribute("data-state", "checking");
     retry.hidden = true;
     heading.textContent = "در حال اتصال به نوبتی";
@@ -90,7 +99,7 @@
   }
 
   function openDestination() {
-    if (!copyRequested) {
+    if (!manualNavigation) {
       location.replace(destination);
       return;
     }
@@ -153,8 +162,44 @@
     }
   }
 
+  function getChromeTarget() {
+    var userAgent = navigator.userAgent;
+    if (/Android/i.test(userAgent)) {
+      return "intent://" + destination.slice("https://".length) +
+        "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
+        encodeURIComponent(destination) + ";end";
+    }
+
+    var iPad = /Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1;
+    if (/iPhone|iPad|iPod/i.test(userAgent) || iPad) {
+      return destination.replace(/^https:/, "googlechromes:");
+    }
+
+    return "";
+  }
+
+  function openChrome(event) {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+
+    event.preventDefault();
+    manualNavigation = true;
+    window.clearTimeout(chromeFallback);
+    chromeFallback = window.setTimeout(openRegularLink, 1500);
+
+    try {
+      location.href = chromeTarget;
+    } catch (error) {
+      openRegularLink();
+    }
+  }
+
+  function openRegularLink() {
+    window.clearTimeout(chromeFallback);
+    if (!document.hidden) location.assign(destination);
+  }
+
   function copyDestination() {
-    copyRequested = true;
+    manualNavigation = true;
     copyStatus.textContent = "";
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
