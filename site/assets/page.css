@@ -183,11 +183,7 @@ p {
   line-height: 1.95;
 }
 
-.actions {
-  display: grid;
-  gap: 10px;
-  margin-top: 26px;
-}
+.actions { margin-top: 26px; }
 
 .button {
   display: flex;
@@ -214,45 +210,11 @@ p {
   margin-inline-end: 8px;
 }
 
-#open-chrome:not([hidden]) + .direct,
-body[data-state="failed"] .direct {
-  background: #fff;
-  border-color: #e8e2f5;
-  color: #4a2ed0;
-}
-
-#open-chrome:not([hidden]) + .direct:hover,
-body[data-state="failed"] .direct:hover { background: #f5f2ff; }
-
 .browser-hint {
   padding-top: 18px;
   margin-top: 18px;
   border-top: 1px solid #eee9f7;
   font-size: .82rem;
-}
-
-.copy-link {
-  min-height: 44px;
-  margin-top: 7px;
-  padding: 6px 12px;
-  border: 0;
-  background: transparent;
-  color: #4a2ed0;
-  font: inherit;
-  font-size: .85rem;
-  cursor: pointer;
-}
-
-.link-text {
-  width: 100%;
-  margin-top: 8px;
-  padding: 9px;
-  border: 1px solid #e8e2f5;
-  border-radius: 8px;
-  color: #201840;
-  font: inherit;
-  font-size: 16px;
-  text-align: left;
 }
 
 .tip {
@@ -304,18 +266,7 @@ body[data-state="failed"] .direct:hover { background: #f5f2ff; }
   .indicator { background: #3c2b56; color: #c6afff; }
   .progress { background: #48365f; }
   p, .tip p { color: #cfc2e2; }
-  .tip-icon, .copy-link { color: #c6afff; }
+  .tip-icon { color: #c6afff; }
 
   .browser-hint { border-top-color: #48395d; }
-
-  .link-text,
-  #open-chrome:not([hidden]) + .direct,
-  body[data-state="failed"] .direct {
-    border-color: #524266;
-    background: #2b223d;
-    color: #d7c6ff;
-  }
-
-  #open-chrome:not([hidden]) + .direct:hover,
-  body[data-state="failed"] .direct:hover { background: #392b50; }
 }

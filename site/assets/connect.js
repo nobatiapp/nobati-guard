@@ -12,16 +12,11 @@
   var username = profileLink.pathname.slice(1);
   var heading = document.getElementById("heading");
   var message = document.getElementById("message");
-  var retry = document.getElementById("retry");
   var browserHint = document.getElementById("browser-hint");
-  var copyLink = document.getElementById("copy-link");
-  var linkText = document.getElementById("link-text");
-  var copyStatus = document.getElementById("copy-status");
   var profile = document.getElementById("profile");
   var profileTitle = document.getElementById("profile-title");
   var profileDetails = document.getElementById("profile-details");
   var profileLoaded = false;
-  var chromeFallback;
   var profileRequest;
 
   if (username) {
@@ -31,19 +26,8 @@
   }
 
   browserHint.hidden = !/Instagram|FBAN|FBAV|FB_IAB|Telegram|Twitter/i.test(navigator.userAgent);
-  var chromeTarget = getChromeTarget();
-  var chromeButton = document.getElementById("open-chrome");
-  chromeButton.hidden = false;
-  chromeButton.onclick = openChrome;
-  if (chromeTarget) {
-    profileLink.hidden = true;
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) window.clearTimeout(chromeFallback);
-    });
-  }
-
-  retry.onclick = checkConnection;
-  copyLink.onclick = copyDestination;
+  profileLink.href = getChromeTarget();
+  profileLink.onclick = function () { browserHint.hidden = false; };
 
   checkConnection();
 
@@ -66,7 +50,6 @@
 
   function checkConnection() {
     document.body.setAttribute("data-state", "checking");
-    retry.hidden = true;
     heading.textContent = "در حال اتصال به نوبتی";
     message.textContent = "برای باز کردن صفحهٔ نوبتی، روی دکمهٔ زیر بزنید.";
 
@@ -81,8 +64,7 @@
 
       document.body.setAttribute("data-state", "failed");
       heading.textContent = "اتصال به نوبتی برقرار نشد";
-      message.textContent = "اگر از VPN استفاده می‌کنید، آن را خاموش کنید و دوباره تلاش کنید.";
-      retry.hidden = false;
+      message.textContent = "اگر از VPN استفاده می‌کنید، آن را خاموش کنید و روی دکمهٔ کروم بزنید.";
       browserHint.hidden = false;
     });
   }
@@ -145,8 +127,7 @@
     var platform = navigator.userAgentData && navigator.userAgentData.platform;
     if (/Android/i.test(userAgent) || platform === "Android") {
       return "intent://" + destination.slice("https://".length) +
-        "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
-        encodeURIComponent(destination) + ";end";
+        "#Intent;scheme=https;package=com.android.chrome;end";
     }
 
     var iPad = /Macintosh/i.test(userAgent) && navigator.maxTouchPoints > 1;
@@ -154,57 +135,6 @@
       return destination.replace(/^https:/, "googlechromes:");
     }
 
-    return "";
-  }
-
-  function openChrome() {
-    if (!chromeTarget) {
-      browserHint.hidden = false;
-      document.getElementById("browser-hint-message").textContent =
-        "برای باز کردن صفحه در کروم، پیوند را در نوار آدرس کروم جای‌گذاری کنید.";
-      copyDestination();
-      return;
-    }
-
-    window.clearTimeout(chromeFallback);
-    chromeFallback = window.setTimeout(openRegularLink, 1500);
-
-    try {
-      location.href = chromeTarget;
-    } catch (error) {
-      openRegularLink();
-    }
-  }
-
-  function openRegularLink() {
-    window.clearTimeout(chromeFallback);
-    if (!document.hidden) location.assign(destination);
-  }
-
-  function copyDestination() {
-    copyStatus.textContent = "";
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(destination).then(showCopySuccess, selectDestination);
-        return;
-      }
-    } catch (error) {
-      // Some in-app browsers block even the clipboard method call.
-    }
-
-    selectDestination();
-  }
-
-  function selectDestination() {
-    linkText.value = destination;
-    linkText.hidden = false;
-    linkText.focus();
-    linkText.select();
-    copyStatus.textContent = "پیوند انتخاب شد. برای کپی از منوی دستگاه استفاده کنید.";
-  }
-
-  function showCopySuccess() {
-    linkText.hidden = true;
-    copyStatus.textContent = "پیوند کپی شد.";
+    return "google-chrome://" + destination;
   }
 })();
