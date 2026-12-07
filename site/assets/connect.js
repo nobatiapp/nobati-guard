@@ -135,6 +135,6 @@
       return destination.replace(/^https:/, "googlechromes:");
     }
 
-    return "google-chrome://" + destination;
+    return "google-chrome:" + destination;
   }
 })();
