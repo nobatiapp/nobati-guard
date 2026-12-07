@@ -30,7 +30,42 @@ body {
   text-align: center;
 }
 
-main { width: 100%; max-width: 448px; }
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  width: 65vw;
+  height: 65vw;
+  max-width: 580px;
+  max-height: 580px;
+  animation: bokeh-drift 17s ease-in-out infinite alternate;
+}
+
+body::before {
+  top: -8%;
+  left: -12%;
+  background:
+    radial-gradient(circle at 39% 37%, #9a72ff52 0, #bba1ff38 16%, transparent 41%),
+    radial-gradient(circle at 68% 68%, #6f49ff35 0, #a386ff24 11%, transparent 31%);
+}
+
+body::after {
+  right: -9%;
+  bottom: -12%;
+  background:
+    radial-gradient(circle at 67% 56%, #aa85ff4a 0, #ccb6ff35 19%, transparent 44%),
+    radial-gradient(circle at 25% 35%, #936cff36 0, #b597ff24 12%, transparent 28%);
+  animation-duration: 21s;
+  animation-direction: alternate-reverse;
+}
+
+@keyframes bokeh-drift {
+  from { transform: translate(-3%, 2%) scale(.96); }
+  to { transform: translate(8%, -6%) scale(1.09); }
+}
+
+main { position: relative; z-index: 1; width: 100%; max-width: 448px; }
 .brand { display: block; margin: 0 auto 30px; }
 
 .card {
@@ -68,25 +103,11 @@ main { width: 100%; max-width: 448px; }
   text-align: start;
 }
 
-.profile-avatar {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.profile-logo {
+  display: block;
   flex: 0 0 58px;
-  height: 58px;
   border-radius: 17px;
-  background: #eae2ff;
-  color: #4a2ed0;
-  font-size: 1.45rem;
-  font-weight: 700;
-}
-
-.profile-avatar img {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  object-fit: cover;
+  background: #fff;
 }
 
 .profile-text { min-width: 0; overflow-wrap: anywhere; }
@@ -116,7 +137,7 @@ body[data-state="checking"] .progress::before {
   animation: connect-sweep 1.45s ease-in-out infinite;
 }
 
-body[data-state="checking"] .profile-avatar,
+body[data-state="checking"] .profile-logo,
 body[data-state="checking"] .indicator {
   animation: connect-glow 1.45s ease-in-out infinite;
 }
@@ -134,8 +155,9 @@ body[data-state="failed"] .profile { margin-bottom: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body::before, body::after { animation: none; }
   body[data-state="checking"] .progress::before,
-  body[data-state="checking"] .profile-avatar,
+  body[data-state="checking"] .profile-logo,
   body[data-state="checking"] .indicator { animation: none; }
   body[data-state="checking"] .progress::before { left: 24%; }
 }
@@ -214,4 +236,67 @@ body[data-state="failed"] .direct:hover { background: #f5f2ff; }
   font: inherit;
   font-size: 16px;
   text-align: left;
+}
+
+.tip {
+  display: flex;
+  align-items: flex-start;
+  margin-top: 20px;
+  padding: 11px 13px;
+  border: 1px solid #ebe4fc;
+  border-radius: 14px;
+  background: #f8f5ff;
+  text-align: right;
+}
+
+.tip-icon {
+  margin-left: 9px;
+  color: #5a3bf1;
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.tip p {
+  color: #4a3e6e;
+  font-size: .82rem;
+  line-height: 1.75;
+}
+
+.tip + .actions { margin-top: 18px; }
+
+@media (prefers-color-scheme: dark) {
+  body {
+    background: radial-gradient(ellipse at 50% 12%, #30234a, #171222 66%);
+    color: #f3edfc;
+  }
+
+  .brand { filter: brightness(1.5) saturate(.85); }
+
+  .card {
+    border-color: #3c3250;
+    background: #241d33;
+    box-shadow: 0 22px 65px #0e091c66;
+  }
+
+  .profile,
+  .tip {
+    border-color: #46385e;
+    background: #302541;
+  }
+
+  .indicator { background: #3c2b56; color: #c6afff; }
+  .progress { background: #48365f; }
+  p, .tip p { color: #cfc2e2; }
+  .tip-icon, .copy-link { color: #c6afff; }
+
+  .browser-hint { border-top-color: #48395d; }
+
+  .link-text,
+  body[data-state="failed"] .direct {
+    border-color: #524266;
+    background: #2b223d;
+    color: #d7c6ff;
+  }
+
+  body[data-state="failed"] .direct:hover { background: #392b50; }
 }

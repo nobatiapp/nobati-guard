@@ -4,11 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f8f6ff">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f8f6ff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#171222" media="(prefers-color-scheme: dark)">
   <title>ورود به نوبتی</title>
   <link rel="icon" href="/assets/nobati.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/page.css?v=3">
-  <script src="/assets/connect.js?v=3" defer></script>
+  <link rel="stylesheet" href="/assets/page.css?v=4">
+  <script src="/assets/connect.js?v=4" defer></script>
 </head>
 <body>
   <main>
@@ -21,10 +23,7 @@
         </svg>
       </div>
       <div class="profile" id="profile" hidden>
-        <div class="profile-avatar" aria-hidden="true">
-          <span id="profile-initial"></span>
-          <img id="profile-image" alt="" width="58" height="58" referrerpolicy="no-referrer" hidden>
-        </div>
+        <img class="profile-logo" src="/assets/nobati-mark.png" alt="" width="58" height="58">
         <div class="profile-text">
           <h2 id="profile-title" dir="auto"></h2>
           <p id="profile-details" hidden></p>
@@ -35,6 +34,10 @@
         <h1 id="heading">ورود به نوبتی</h1>
         <p id="message">برای مشاهدهٔ صفحه، روی دکمهٔ ادامه بزنید.</p>
       </div>
+      <aside class="tip" aria-label="نکتهٔ نوبتی">
+        <span class="tip-icon" aria-hidden="true">✦</span>
+        <p id="nobati-tip"></p>
+      </aside>
       <div class="actions">
         <button id="retry" type="button" class="button" hidden>تلاش دوباره</button>
         <a id="open-profile" class="button direct" href="https://nobati.app/">ادامه به نوبتی</a>

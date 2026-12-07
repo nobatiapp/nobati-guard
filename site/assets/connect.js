@@ -13,15 +13,12 @@
   var profile = document.getElementById("profile");
   var profileTitle = document.getElementById("profile-title");
   var profileDetails = document.getElementById("profile-details");
-  var profileInitial = document.getElementById("profile-initial");
-  var profileImage = document.getElementById("profile-image");
   var profileLoaded = false;
   var copyRequested = false;
   var profileRequest;
 
   if (username) {
     profileTitle.textContent = "@" + username;
-    profileInitial.textContent = username.charAt(0).toUpperCase();
     document.getElementById("indicator").hidden = true;
     profile.hidden = false;
     profileLink.textContent = "مشاهدهٔ پروفایل";
@@ -43,10 +40,10 @@
     var delayFinished = false;
     var reachable = false;
     var profileDelay;
-    var maximumDelay = window.setTimeout(allowRedirect, 2300);
+    var maximumDelay = window.setTimeout(allowRedirect, 3000);
 
     loadProfile(function () {
-      if (!delayFinished) profileDelay = window.setTimeout(allowRedirect, 1350);
+      if (!delayFinished) profileDelay = window.setTimeout(allowRedirect, 2200);
     });
 
     checkImage(function (success) {
@@ -118,17 +115,11 @@
     if (!job || job.username !== username || typeof job.title !== "string" || !job.title.trim()) return;
 
     profileTitle.textContent = job.title;
-    profileInitial.textContent = job.title.trim().charAt(0).toUpperCase();
     var city = job.address && job.address.city;
     var details = [job.categoryName, city].filter(Boolean).join(" · ");
     profileDetails.textContent = details;
     profileDetails.hidden = !details;
     profileLoaded = true;
-
-    if (typeof job.avatar === "string" && job.avatar.indexOf("https://storage.nobatiapp.ir/") === 0) {
-      profileImage.onload = function () { profileImage.hidden = false; };
-      profileImage.src = job.avatar;
-    }
   }
 
   function checkImage(onComplete) {
