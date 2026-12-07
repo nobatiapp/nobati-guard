@@ -32,10 +32,11 @@
 
   browserHint.hidden = !/Instagram|FBAN|FBAV|FB_IAB|Telegram|Twitter/i.test(navigator.userAgent);
   var chromeTarget = getChromeTarget();
+  var chromeButton = document.getElementById("open-chrome");
+  chromeButton.hidden = false;
+  chromeButton.onclick = openChrome;
   if (chromeTarget) {
-    document.getElementById("open-profile-label").textContent = "باز کردن در کروم";
-    document.getElementById("chrome-logo").removeAttribute("hidden");
-    profileLink.onclick = openChrome;
+    profileLink.hidden = true;
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) window.clearTimeout(chromeFallback);
     });
@@ -141,7 +142,8 @@
 
   function getChromeTarget() {
     var userAgent = navigator.userAgent;
-    if (/Android/i.test(userAgent)) {
+    var platform = navigator.userAgentData && navigator.userAgentData.platform;
+    if (/Android/i.test(userAgent) || platform === "Android") {
       return "intent://" + destination.slice("https://".length) +
         "#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=" +
         encodeURIComponent(destination) + ";end";
@@ -155,10 +157,15 @@
     return "";
   }
 
-  function openChrome(event) {
-    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  function openChrome() {
+    if (!chromeTarget) {
+      browserHint.hidden = false;
+      document.getElementById("browser-hint-message").textContent =
+        "برای باز کردن صفحه در کروم، پیوند را در نوار آدرس کروم جای‌گذاری کنید.";
+      copyDestination();
+      return;
+    }
 
-    event.preventDefault();
     window.clearTimeout(chromeFallback);
     chromeFallback = window.setTimeout(openRegularLink, 1500);
 

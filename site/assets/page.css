@@ -96,6 +96,7 @@ main { position: relative; z-index: 1; width: 100%; max-width: 448px; }
   align-items: center;
   gap: 14px;
   min-height: 84px;
+  margin-bottom: 20px;
   padding: 12px;
   border: 1px solid #ece6fc;
   border-radius: 21px;
@@ -112,7 +113,7 @@ main { position: relative; z-index: 1; width: 100%; max-width: 448px; }
 
 .profile-text { min-width: 0; overflow-wrap: anywhere; }
 .profile-text h2 { margin: 0; font-size: 1.05rem; text-align: right; }
-.profile-text p { margin-top: 3px; font-size: .79rem; }
+.profile-text p { margin-top: 6px; font-size: .79rem; }
 
 .progress {
   display: none;
@@ -141,8 +142,6 @@ body[data-state="checking"] .profile-logo,
 body[data-state="checking"] .indicator {
   animation: connect-glow 1.45s ease-in-out infinite;
 }
-
-body[data-state="failed"] .profile { margin-bottom: 20px; }
 
 @keyframes connect-sweep {
   from { transform: translateX(196%) scaleX(.24); }
@@ -184,8 +183,11 @@ p {
   line-height: 1.95;
 }
 
-.actions { margin-top: 26px; }
-.actions .button + .button { margin-top: 8px; }
+.actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
 
 .button {
   display: flex;
@@ -212,12 +214,14 @@ p {
   margin-inline-end: 8px;
 }
 
+#open-chrome:not([hidden]) + .direct,
 body[data-state="failed"] .direct {
   background: #fff;
   border-color: #e8e2f5;
   color: #4a2ed0;
 }
 
+#open-chrome:not([hidden]) + .direct:hover,
 body[data-state="failed"] .direct:hover { background: #f5f2ff; }
 
 .browser-hint {
@@ -305,11 +309,13 @@ body[data-state="failed"] .direct:hover { background: #f5f2ff; }
   .browser-hint { border-top-color: #48395d; }
 
   .link-text,
+  #open-chrome:not([hidden]) + .direct,
   body[data-state="failed"] .direct {
     border-color: #524266;
     background: #2b223d;
     color: #d7c6ff;
   }
 
+  #open-chrome:not([hidden]) + .direct:hover,
   body[data-state="failed"] .direct:hover { background: #392b50; }
 }
