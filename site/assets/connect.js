@@ -40,10 +40,10 @@
     var delayFinished = false;
     var reachable = false;
     var profileDelay;
-    var maximumDelay = window.setTimeout(allowRedirect, 3000);
+    var maximumDelay = window.setTimeout(allowRedirect, 2200);
 
     loadProfile(function () {
-      if (!delayFinished) profileDelay = window.setTimeout(allowRedirect, 2200);
+      if (!delayFinished) profileDelay = window.setTimeout(allowRedirect, 1650);
     });
 
     checkImage(function (success) {
@@ -103,7 +103,7 @@
     request.ontimeout = onComplete;
 
     try {
-      request.open("GET", "https://api.nobati.app/v1/jobs/username/" + username, true);
+      request.open("GET", "/_guard/profile/" + username, true);
       request.timeout = 4200;
       request.send();
     } catch (error) {
