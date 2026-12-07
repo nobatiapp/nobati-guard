@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f8f6ff">
+  <title>ورود به نوبتی</title>
+  <link rel="icon" href="/assets/nobati.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/page.css?v=2">
+  <script src="/assets/connect.js?v=2" defer></script>
+</head>
+<body>
+  <main>
+    <img class="brand" src="/assets/nobati.svg" alt="نوبتی" width="104" height="36">
+    <section class="card" aria-labelledby="heading">
+      <div class="indicator" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 17 17 7M7 7h10v10"></path>
+        </svg>
+      </div>
+      <div class="profile" id="profile" hidden>
+        <div class="profile-avatar" aria-hidden="true">
+          <span id="profile-initial"></span>
+          <img id="profile-image" alt="" width="58" height="58" referrerpolicy="no-referrer" hidden>
+        </div>
+        <div class="profile-text">
+          <h2 id="profile-title" dir="auto"></h2>
+          <p id="profile-details" hidden></p>
+        </div>
+      </div>
+      <div class="progress" aria-hidden="true"></div>
+      <div role="status" aria-live="polite">
+        <h1 id="heading">ورود به نوبتی</h1>
+        <p id="message">برای مشاهدهٔ صفحه، روی دکمهٔ ادامه بزنید.</p>
+      </div>
+      <div class="actions">
+        <button id="retry" type="button" class="button" hidden>تلاش دوباره</button>
+        <a id="open-profile" class="button direct" href="https://nobati.app/">ادامه به نوبتی</a>
+      </div>
+      <p class="browser-hint" id="browser-hint" hidden>
+        اگر صفحه باز نشد، از منوی اینستاگرام گزینهٔ «باز کردن در مرورگر» را انتخاب کنید.
+      </p>
+    </section>
+  </main>
+</body>
+</html>
