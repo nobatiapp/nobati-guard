@@ -1,6 +1,13 @@
 (function () {
   var nobatiOrigin = "https://nobati.app";
   var profileLink = document.getElementById("open-profile");
+  var pagesBase = document.body.getAttribute("data-pages-base");
+  var previewApi = "/_guard/profile/";
+  if (pagesBase !== null) {
+    prepareStaticPage(pagesBase);
+    previewApi = "https://api.nobati.app/v1/jobs/username/";
+  }
+
   var destination = profileLink.href;
   var username = profileLink.pathname.slice(1);
   var heading = document.getElementById("heading");
@@ -29,6 +36,23 @@
   copyLink.onclick = copyDestination;
 
   checkConnection();
+
+  function prepareStaticPage(base) {
+    var path = location.pathname;
+    if (base && (path === base || path.indexOf(base + "/") === 0)) {
+      path = path.slice(base.length);
+    }
+
+    var query = /(?:^|[?&])job=([a-z0-9_]{3,30})(?:&|$)/i.exec(location.search);
+    var profile = query || /^\/([a-z0-9_]{3,30})\/?$/i.exec(path);
+    if (profile) {
+      var booking = /(?:^|[?&])book=1(?:&|$)/.test(location.search);
+      profileLink.href = nobatiOrigin + "/" + profile[1].toLowerCase() + (booking ? "?book=1" : "");
+    }
+
+    var tips = JSON.parse(document.getElementById("pages-tips").textContent);
+    document.getElementById("nobati-tip").textContent = tips[Math.floor(Math.random() * tips.length)];
+  }
 
   function checkConnection() {
     copyRequested = false;
@@ -93,7 +117,7 @@
     };
 
     try {
-      request.open("GET", "/_guard/profile/" + username, true);
+      request.open("GET", previewApi + username, true);
       request.timeout = 4200;
       request.send();
     } catch (error) {
