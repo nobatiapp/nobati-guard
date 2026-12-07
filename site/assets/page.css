@@ -19,8 +19,10 @@ body {
   margin: 0;
   min-height: 100vh;
   min-height: 100svh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
   padding: clamp(16px, 5vw, 40px);
   background: radial-gradient(ellipse at 50% 12%, #e9e1ff, #f8f6ff 64%);
   color: #201840;
@@ -28,10 +30,11 @@ body {
   text-align: center;
 }
 
-main { width: min(100%, 448px); }
+main { width: 100%; max-width: 448px; }
 .brand { display: block; margin: 0 auto 30px; }
 
 .card {
+  padding: 22px;
   padding: clamp(22px, 6vw, 40px);
   border: 1px solid #e8e2f5;
   border-radius: 30px;
@@ -40,10 +43,11 @@ main { width: min(100%, 448px); }
 }
 
 .indicator {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 68px;
-  aspect-ratio: 1;
+  height: 68px;
   margin: 0 auto 22px;
   border-radius: 22px;
   color: #5a3bf1;
@@ -51,8 +55,6 @@ main { width: min(100%, 448px); }
 }
 
 .indicator svg { width: 30px; height: 30px; }
-
-body:has(.profile:not([hidden])) .indicator { display: none; }
 
 .profile {
   display: flex;
@@ -68,8 +70,9 @@ body:has(.profile:not([hidden])) .indicator { display: none; }
 
 .profile-avatar {
   position: relative;
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex: 0 0 58px;
   height: 58px;
   border-radius: 17px;
@@ -139,6 +142,7 @@ body[data-state="failed"] .profile { margin-bottom: 20px; }
 
 h1 {
   margin: 0 0 10px;
+  font-size: 1.35rem;
   font-size: clamp(1.35rem, 5vw, 1.7rem);
   line-height: 1.6;
 }
@@ -150,11 +154,13 @@ p {
   line-height: 1.95;
 }
 
-.actions { display: grid; gap: 8px; margin-top: 26px; }
+.actions { margin-top: 26px; }
+.actions .button + .button { margin-top: 8px; }
 
 .button {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
   min-height: 49px;
   padding: 10px 16px;
@@ -184,4 +190,28 @@ body[data-state="failed"] .direct:hover { background: #f5f2ff; }
   margin-top: 18px;
   border-top: 1px solid #eee9f7;
   font-size: .82rem;
+}
+
+.copy-link {
+  min-height: 44px;
+  margin-top: 7px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: #4a2ed0;
+  font: inherit;
+  font-size: .85rem;
+  cursor: pointer;
+}
+
+.link-text {
+  width: 100%;
+  margin-top: 8px;
+  padding: 9px;
+  border: 1px solid #e8e2f5;
+  border-radius: 8px;
+  color: #201840;
+  font: inherit;
+  font-size: 16px;
+  text-align: left;
 }

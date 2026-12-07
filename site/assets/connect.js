@@ -1,122 +1,178 @@
-const nobatiOrigin = "https://nobati.app";
-const apiOrigin = "https://api.nobati.app";
-const username = /^\/([a-z0-9_]{3,30})\/?$/i.exec(location.pathname)?.[1]?.toLowerCase();
-const destination = new URL(nobatiOrigin);
-const heading = document.querySelector("#heading");
-const message = document.querySelector("#message");
-const retry = document.querySelector("#retry");
-const profileLink = document.querySelector("#open-profile");
-const browserHint = document.querySelector("#browser-hint");
-const profile = document.querySelector("#profile");
-const profileTitle = document.querySelector("#profile-title");
-const profileDetails = document.querySelector("#profile-details");
-const profileInitial = document.querySelector("#profile-initial");
-const profileImage = document.querySelector("#profile-image");
-let profileLoaded = false;
-let profileRequest;
+(function () {
+  var nobatiOrigin = "https://nobati.app";
+  var profileLink = document.getElementById("open-profile");
+  var destination = profileLink.href;
+  var username = profileLink.pathname.slice(1);
+  var heading = document.getElementById("heading");
+  var message = document.getElementById("message");
+  var retry = document.getElementById("retry");
+  var browserHint = document.getElementById("browser-hint");
+  var copyLink = document.getElementById("copy-link");
+  var linkText = document.getElementById("link-text");
+  var copyStatus = document.getElementById("copy-status");
+  var profile = document.getElementById("profile");
+  var profileTitle = document.getElementById("profile-title");
+  var profileDetails = document.getElementById("profile-details");
+  var profileInitial = document.getElementById("profile-initial");
+  var profileImage = document.getElementById("profile-image");
+  var profileLoaded = false;
+  var copyRequested = false;
+  var profileRequest;
 
-if (username) {
-  destination.pathname = username;
-  if (new URLSearchParams(location.search).get("book") === "1") {
-    destination.searchParams.set("book", "1");
+  if (username) {
+    profileTitle.textContent = "@" + username;
+    profileInitial.textContent = username.charAt(0).toUpperCase();
+    document.getElementById("indicator").hidden = true;
+    profile.hidden = false;
+    profileLink.textContent = "مشاهدهٔ پروفایل";
   }
-  profileTitle.textContent = "@" + username;
-  profileInitial.textContent = username[0].toUpperCase();
-  profile.hidden = false;
-  profileLink.textContent = "مشاهدهٔ پروفایل";
-}
 
-profileLink.href = destination.href;
-browserHint.hidden = !/Instagram/i.test(navigator.userAgent);
-retry.addEventListener("click", checkConnection);
+  browserHint.hidden = !/Instagram|FBAN|FBAV|FB_IAB|Telegram|Twitter/i.test(navigator.userAgent);
+  retry.onclick = checkConnection;
+  copyLink.onclick = copyDestination;
 
-if (location.pathname === "/" || username) {
   checkConnection();
-} else {
-  heading.textContent = "این لینک معتبر نیست";
-  message.textContent = "لینک کسب‌وکار را بررسی کنید یا به صفحهٔ اصلی نوبتی بروید.";
-}
 
-async function checkConnection() {
-  document.body.dataset.state = "checking";
-  retry.hidden = true;
-  heading.textContent = "در حال اتصال به نوبتی";
-  message.textContent = "پس از برقراری اتصال، صفحهٔ نوبتی باز می‌شود.";
+  function checkConnection() {
+    copyRequested = false;
+    document.body.setAttribute("data-state", "checking");
+    retry.hidden = true;
+    heading.textContent = "در حال اتصال به نوبتی";
+    message.textContent = "پس از برقراری اتصال، صفحهٔ نوبتی باز می‌شود.";
 
-  const displayReady = Promise.race([
-    loadProfile().then(() => wait(1350)),
-    wait(2300)
-  ]);
+    var delayFinished = false;
+    var reachable = false;
+    var profileDelay;
+    var maximumDelay = window.setTimeout(allowRedirect, 2300);
 
-  if (await canReachNobati()) {
-    await displayReady;
-    location.replace(destination.href);
-    return;
+    loadProfile(function () {
+      if (!delayFinished) profileDelay = window.setTimeout(allowRedirect, 1350);
+    });
+
+    checkImage(function (success) {
+      if (success) {
+        reachable = true;
+        if (delayFinished) openDestination();
+        return;
+      }
+
+      allowRedirect();
+      document.body.setAttribute("data-state", "failed");
+      heading.textContent = "اتصال به نوبتی برقرار نشد";
+      message.textContent = "اگر از VPN استفاده می‌کنید، آن را خاموش کنید و دوباره تلاش کنید.";
+      retry.hidden = false;
+      browserHint.hidden = false;
+    });
+
+    function allowRedirect() {
+      window.clearTimeout(maximumDelay);
+      window.clearTimeout(profileDelay);
+      delayFinished = true;
+      if (reachable) openDestination();
+    }
   }
 
-  document.body.dataset.state = "failed";
-  heading.textContent = "اتصال به نوبتی برقرار نشد";
-  message.textContent = "اگر از VPN استفاده می‌کنید، آن را خاموش کنید و دوباره تلاش کنید.";
-  retry.hidden = false;
-}
+  function openDestination() {
+    if (!copyRequested) {
+      location.replace(destination);
+      return;
+    }
 
-async function loadProfile() {
-  if (!username || profileLoaded) return;
+    document.body.setAttribute("data-state", "ready");
+    heading.textContent = "اتصال به نوبتی برقرار شد";
+    message.textContent = "برای ادامه، روی دکمهٔ زیر بزنید یا پیوند را در مرورگر باز کنید.";
+  }
 
-  profileRequest?.abort();
-  const controller = new AbortController();
-  profileRequest = controller;
-  const timeout = window.setTimeout(() => controller.abort(), 4200);
+  function loadProfile(onComplete) {
+    if (!username || profileLoaded || !window.XMLHttpRequest) {
+      onComplete();
+      return;
+    }
 
-  try {
-    const response = await fetch(apiOrigin + "/v1/jobs/username/" + username, {
-      credentials: "omit",
-      referrerPolicy: "no-referrer",
-      signal: controller.signal
-    });
-    if (!response.ok) return;
+    if (profileRequest) profileRequest.abort();
+    var request = new XMLHttpRequest();
+    profileRequest = request;
+    request.onload = function () {
+      if (request.status === 200) {
+        try {
+          renderProfile(JSON.parse(request.responseText).data);
+        } catch (error) {
+          // Keep the username when the profile response is unusable.
+        }
+      }
+      onComplete();
+    };
+    request.onerror = onComplete;
+    request.ontimeout = onComplete;
 
-    const { data: job } = await response.json();
-    if (controller.signal.aborted || job?.username?.toLowerCase() !== username) return;
-    if (typeof job.title !== "string" || !job.title.trim()) return;
+    try {
+      request.open("GET", "https://api.nobati.app/v1/jobs/username/" + username, true);
+      request.timeout = 4200;
+      request.send();
+    } catch (error) {
+      onComplete();
+    }
+  }
+
+  function renderProfile(job) {
+    if (!job || job.username !== username || typeof job.title !== "string" || !job.title.trim()) return;
 
     profileTitle.textContent = job.title;
-    profileInitial.textContent = Array.from(job.title.trim())[0].toUpperCase();
-    const details = [job.categoryName, job.address?.city].filter(Boolean).join(" · ");
+    profileInitial.textContent = job.title.trim().charAt(0).toUpperCase();
+    var city = job.address && job.address.city;
+    var details = [job.categoryName, city].filter(Boolean).join(" · ");
     profileDetails.textContent = details;
     profileDetails.hidden = !details;
     profileLoaded = true;
 
-    if (typeof job.avatar === "string" && job.avatar.startsWith("https://storage.nobatiapp.ir/")) {
-      profileImage.onload = () => { profileImage.hidden = false; };
+    if (typeof job.avatar === "string" && job.avatar.indexOf("https://storage.nobatiapp.ir/") === 0) {
+      profileImage.onload = function () { profileImage.hidden = false; };
       profileImage.src = job.avatar;
     }
-  } catch {
-    // The profile preview is optional when the API is unreachable.
-  } finally {
-    window.clearTimeout(timeout);
   }
-}
 
-function canReachNobati() {
-  return new Promise(resolve => {
-    // A fresh image request confirms browser access without a cross-origin API call.
-    const probe = new Image();
-    const timeout = window.setTimeout(() => finish(false), 5000);
+  function checkImage(onComplete) {
+    // An image load checks browser reachability without a cross-origin API call.
+    var probe = new Image();
+    var timeout = window.setTimeout(function () { finish(false); }, 5000);
     probe.referrerPolicy = "no-referrer";
-    probe.onload = () => finish(true);
-    probe.onerror = () => finish(false);
-    probe.src = nobatiOrigin + "/LogoNobati.svg?connection-check=" + Date.now();
+    probe.onload = function () { finish(true); };
+    probe.onerror = function () { finish(false); };
+    probe.src = nobatiOrigin + "/LogoNobati.svg?connection-check=" + new Date().getTime();
 
     function finish(reachable) {
       window.clearTimeout(timeout);
       probe.onload = null;
       probe.onerror = null;
-      resolve(reachable);
+      onComplete(reachable);
     }
-  });
-}
+  }
 
-function wait(milliseconds) {
-  return new Promise(resolve => window.setTimeout(resolve, milliseconds));
-}
+  function copyDestination() {
+    copyRequested = true;
+    copyStatus.textContent = "";
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(destination).then(showCopySuccess, selectDestination);
+        return;
+      }
+    } catch (error) {
+      // Some in-app browsers block even the clipboard method call.
+    }
+
+    selectDestination();
+  }
+
+  function selectDestination() {
+    linkText.value = destination;
+    linkText.hidden = false;
+    linkText.focus();
+    linkText.select();
+    copyStatus.textContent = "پیوند انتخاب شد. برای کپی از منوی دستگاه استفاده کنید.";
+  }
+
+  function showCopySuccess() {
+    linkText.hidden = true;
+    copyStatus.textContent = "پیوند کپی شد.";
+  }
+})();

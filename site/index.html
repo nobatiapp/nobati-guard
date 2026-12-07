@@ -7,14 +7,14 @@
   <meta name="theme-color" content="#f8f6ff">
   <title>ورود به نوبتی</title>
   <link rel="icon" href="/assets/nobati.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/page.css?v=2">
-  <script src="/assets/connect.js?v=2" defer></script>
+  <link rel="stylesheet" href="/assets/page.css?v=3">
+  <script src="/assets/connect.js?v=3" defer></script>
 </head>
 <body>
   <main>
     <img class="brand" src="/assets/nobati.svg" alt="نوبتی" width="104" height="36">
     <section class="card" aria-labelledby="heading">
-      <div class="indicator" aria-hidden="true">
+      <div class="indicator" id="indicator" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
              stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
           <path d="M7 17 17 7M7 7h10v10"></path>
@@ -39,9 +39,12 @@
         <button id="retry" type="button" class="button" hidden>تلاش دوباره</button>
         <a id="open-profile" class="button direct" href="https://nobati.app/">ادامه به نوبتی</a>
       </div>
-      <p class="browser-hint" id="browser-hint" hidden>
-        اگر صفحه باز نشد، از منوی اینستاگرام گزینهٔ «باز کردن در مرورگر» را انتخاب کنید.
-      </p>
+      <div class="browser-hint" id="browser-hint" hidden>
+        <p>اگر صفحه باز نشد، از منوی برنامه گزینهٔ «باز کردن در مرورگر» را انتخاب کنید یا پیوند را کپی کنید.</p>
+        <button id="copy-link" type="button" class="copy-link">کپی پیوند</button>
+        <input id="link-text" class="link-text" dir="ltr" type="text" aria-label="پیوند نوبتی" readonly hidden>
+        <p id="copy-status" role="status"></p>
+      </div>
     </section>
   </main>
 </body>
