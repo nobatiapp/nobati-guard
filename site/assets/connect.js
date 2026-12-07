@@ -25,7 +25,6 @@
     profile.hidden = false;
   }
 
-  browserHint.hidden = !/Instagram|FBAN|FBAV|FB_IAB|Telegram|Twitter/i.test(navigator.userAgent);
   profileLink.href = getChromeTarget();
   profileLink.onclick = function () { browserHint.hidden = false; };
 
@@ -65,7 +64,6 @@
       document.body.setAttribute("data-state", "failed");
       heading.textContent = "اتصال به نوبتی برقرار نشد";
       message.textContent = "اگر از VPN استفاده می‌کنید، آن را خاموش کنید و روی دکمهٔ کروم بزنید.";
-      browserHint.hidden = false;
     });
   }
 

@@ -210,12 +210,23 @@ p {
   margin-inline-end: 8px;
 }
 
-.browser-hint {
-  padding-top: 18px;
-  margin-top: 18px;
-  border-top: 1px solid #eee9f7;
-  font-size: .82rem;
+.browser-hint { margin-top: 4px; }
+
+.browser-hint summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #4a2ed0;
+  cursor: pointer;
+  font-size: .85rem;
+  list-style: none;
+  text-decoration: underline;
+  text-underline-offset: .2em;
 }
+
+.browser-hint summary::-webkit-details-marker { display: none; }
+.browser-hint summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.browser-hint p { font-size: .85rem; }
 
 .tip {
   display: flex;
@@ -268,5 +279,5 @@ p {
   p, .tip p { color: #cfc2e2; }
   .tip-icon { color: #c6afff; }
 
-  .browser-hint { border-top-color: #48395d; }
+  .browser-hint summary { color: #c6afff; }
 }
