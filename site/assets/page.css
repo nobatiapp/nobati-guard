@@ -39,7 +39,7 @@ body::after {
   height: 65vw;
   max-width: 580px;
   max-height: 580px;
-  animation: bokeh-drift 17s ease-in-out infinite alternate;
+  animation: bokeh-drift 7s ease-out infinite alternate;
 }
 
 body::before {
@@ -56,13 +56,13 @@ body::after {
   background:
     radial-gradient(circle at 67% 56%, #aa85ff4a 0, #ccb6ff35 19%, transparent 44%),
     radial-gradient(circle at 25% 35%, #936cff36 0, #b597ff24 12%, transparent 28%);
-  animation-duration: 21s;
+  animation-duration: 9s;
   animation-direction: alternate-reverse;
 }
 
 @keyframes bokeh-drift {
-  from { transform: translate(-3%, 2%) scale(.96); }
-  to { transform: translate(8%, -6%) scale(1.09); }
+  from { opacity: .74; transform: translate(-6%, 4%) scale(.94); }
+  to { opacity: 1; transform: translate(11%, -8%) scale(1.12); }
 }
 
 main { position: relative; z-index: 1; width: 100%; max-width: 448px; }

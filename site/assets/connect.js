@@ -39,12 +39,9 @@
 
     var delayFinished = false;
     var reachable = false;
-    var profileDelay;
-    var maximumDelay = window.setTimeout(allowRedirect, 2200);
+    var redirectDelay = window.setTimeout(allowRedirect, 2000);
 
-    loadProfile(function () {
-      if (!delayFinished) profileDelay = window.setTimeout(allowRedirect, 1650);
-    });
+    loadProfile();
 
     checkImage(function (success) {
       if (success) {
@@ -62,8 +59,7 @@
     });
 
     function allowRedirect() {
-      window.clearTimeout(maximumDelay);
-      window.clearTimeout(profileDelay);
+      window.clearTimeout(redirectDelay);
       delayFinished = true;
       if (reachable) openDestination();
     }
@@ -80,11 +76,8 @@
     message.textContent = "برای ادامه، روی دکمهٔ زیر بزنید یا پیوند را در مرورگر باز کنید.";
   }
 
-  function loadProfile(onComplete) {
-    if (!username || profileLoaded || !window.XMLHttpRequest) {
-      onComplete();
-      return;
-    }
+  function loadProfile() {
+    if (!username || profileLoaded || !window.XMLHttpRequest) return;
 
     if (profileRequest) profileRequest.abort();
     var request = new XMLHttpRequest();
@@ -97,17 +90,14 @@
           // Keep the username when the profile response is unusable.
         }
       }
-      onComplete();
     };
-    request.onerror = onComplete;
-    request.ontimeout = onComplete;
 
     try {
       request.open("GET", "/_guard/profile/" + username, true);
       request.timeout = 4200;
       request.send();
     } catch (error) {
-      onComplete();
+      // The username remains visible if the preview is unavailable.
     }
   }
 
