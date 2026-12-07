@@ -21,7 +21,6 @@
   var profileTitle = document.getElementById("profile-title");
   var profileDetails = document.getElementById("profile-details");
   var profileLoaded = false;
-  var manualNavigation = false;
   var chromeFallback;
   var profileRequest;
 
@@ -65,49 +64,26 @@
   }
 
   function checkConnection() {
-    manualNavigation = false;
     document.body.setAttribute("data-state", "checking");
     retry.hidden = true;
     heading.textContent = "در حال اتصال به نوبتی";
-    message.textContent = "پس از برقراری اتصال، صفحهٔ نوبتی باز می‌شود.";
-
-    var delayFinished = false;
-    var reachable = false;
-    var redirectDelay = window.setTimeout(allowRedirect, 2000);
+    message.textContent = "برای باز کردن صفحهٔ نوبتی، روی دکمهٔ زیر بزنید.";
 
     loadProfile();
 
     checkImage(function (success) {
       if (success) {
-        reachable = true;
-        if (delayFinished) openDestination();
+        document.body.setAttribute("data-state", "ready");
+        heading.textContent = "اتصال به نوبتی برقرار شد";
         return;
       }
 
-      allowRedirect();
       document.body.setAttribute("data-state", "failed");
       heading.textContent = "اتصال به نوبتی برقرار نشد";
       message.textContent = "اگر از VPN استفاده می‌کنید، آن را خاموش کنید و دوباره تلاش کنید.";
       retry.hidden = false;
       browserHint.hidden = false;
     });
-
-    function allowRedirect() {
-      window.clearTimeout(redirectDelay);
-      delayFinished = true;
-      if (reachable) openDestination();
-    }
-  }
-
-  function openDestination() {
-    if (!manualNavigation) {
-      location.replace(destination);
-      return;
-    }
-
-    document.body.setAttribute("data-state", "ready");
-    heading.textContent = "اتصال به نوبتی برقرار شد";
-    message.textContent = "برای ادامه، روی دکمهٔ زیر بزنید یا پیوند را در مرورگر باز کنید.";
   }
 
   function loadProfile() {
@@ -183,7 +159,6 @@
     if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
 
     event.preventDefault();
-    manualNavigation = true;
     window.clearTimeout(chromeFallback);
     chromeFallback = window.setTimeout(openRegularLink, 1500);
 
@@ -200,7 +175,6 @@
   }
 
   function copyDestination() {
-    manualNavigation = true;
     copyStatus.textContent = "";
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
