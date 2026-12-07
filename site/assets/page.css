@@ -154,8 +154,16 @@ body[data-state="failed"] .profile { margin-bottom: 20px; }
   50% { box-shadow: 0 0 0 6px #a88aff33; }
 }
 
+@keyframes bokeh-glow {
+  from { opacity: .78; }
+  to { opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body::before, body::after { animation: none; }
+  body::before, body::after {
+    animation-name: bokeh-glow;
+    animation-timing-function: ease-in-out;
+  }
   body[data-state="checking"] .progress::before,
   body[data-state="checking"] .profile-logo,
   body[data-state="checking"] .indicator { animation: none; }
