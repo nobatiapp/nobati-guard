@@ -207,6 +207,11 @@ p {
 .button:hover { background: #4930cc; }
 .button:focus-visible { outline: 3px solid #6b50f0; outline-offset: 3px; }
 
+#chrome-logo {
+  flex: none;
+  margin-inline-end: 8px;
+}
+
 body[data-state="failed"] .direct {
   background: #fff;
   border-color: #e8e2f5;

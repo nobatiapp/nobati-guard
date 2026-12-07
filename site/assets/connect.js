@@ -34,7 +34,8 @@
   browserHint.hidden = !/Instagram|FBAN|FBAV|FB_IAB|Telegram|Twitter/i.test(navigator.userAgent);
   var chromeTarget = getChromeTarget();
   if (chromeTarget) {
-    profileLink.textContent = "باز کردن در کروم";
+    document.getElementById("open-profile-label").textContent = "باز کردن در کروم";
+    document.getElementById("chrome-logo").removeAttribute("hidden");
     profileLink.onclick = openChrome;
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) window.clearTimeout(chromeFallback);
