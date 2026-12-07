@@ -5,3 +5,7 @@
 
 /assets/*
   Cache-Control: public, max-age=60
+
+/assets/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable

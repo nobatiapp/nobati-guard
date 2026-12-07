@@ -1,13 +1,13 @@
 @font-face {
   font-family: IRANSansX;
-  src: url("IRANSansX-Regular.woff2") format("woff2");
+  src: url("fonts/IRANSansX-Regular.c150d1ae61.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
 }
 
 @font-face {
   font-family: IRANSansX;
-  src: url("IRANSansX-Bold.woff2") format("woff2");
+  src: url("fonts/IRANSansX-Bold.a3d039b86e.woff2") format("woff2");
   font-display: swap;
   font-weight: 700;
 }
