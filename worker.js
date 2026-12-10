@@ -1,8 +1,5 @@
-import tips from "./tips.fa.json";
-
 const nobatiOrigin = "https://nobati.app";
 const profileApi = "https://api.nobati.app/v1/jobs/username/";
-const allTips = [...tips.customers, ...tips.businesses];
 
 export default {
   async fetch(request, env, context) {
@@ -20,7 +17,6 @@ export default {
     const page = await env.ASSETS.fetch(new Request(new URL("/", url), { method: request.method }));
     if (!page.ok) return page;
 
-    // Each navigation gets a tip from the active Worker version.
     const response = new Response(page.body, page);
     response.headers.set("Cache-Control", "no-store");
     response.headers.delete("ETag");
@@ -35,16 +31,10 @@ export default {
       }
     }
 
-    const tip = allTips[Math.floor(Math.random() * allTips.length)];
     return new HTMLRewriter()
       .on("#open-profile", {
         element(element) {
           element.setAttribute("href", destination.href);
-        }
-      })
-      .on("#nobati-tip", {
-        element(element) {
-          element.setInnerContent(tip);
         }
       })
       .transform(response);

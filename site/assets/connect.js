@@ -42,9 +42,6 @@
       var booking = /(?:^|[?&])book=1(?:&|$)/.test(location.search);
       profileLink.href = nobatiOrigin + "/" + profile[1].toLowerCase() + (booking ? "?book=1" : "");
     }
-
-    var tips = JSON.parse(document.getElementById("pages-tips").textContent);
-    document.getElementById("nobati-tip").textContent = tips[Math.floor(Math.random() * tips.length)];
   }
 
   function checkConnection() {
